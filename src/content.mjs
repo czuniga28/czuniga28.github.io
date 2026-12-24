@@ -1,16 +1,16 @@
 const gh = 'https://github.com/czuniga28/';
 
-export const shared = { gh, email: 'chrisz.28052003@gmail.com', name: 'Christopher Zúñiga' };
+export const shared = { gh, email: 'chrisz.28052003@gmail.com', name: 'Christopher Zúñiga', linkedin: 'https://www.linkedin.com/in/christopher-zuniga-065806287' };
 
 export const en = {
   lang: 'en', path: '', other: { lang: 'es', label: 'Español', href: 'es/' },
-  title: 'Christopher Zúñiga, software engineer',
-  description: 'Software engineer in Costa Rica building delivery integrations, AI ordering agents and machine learning systems.',
+  title: 'Christopher Zúñiga, applied AI and software',
+  description: 'Software engineer and computer science student applying AI and machine learning to real production problems.',
   skip: 'Skip to content',
   nav: { work: 'Work', about: 'About', contact: 'Contact' },
   hero: {
-    h1: 'I build software that gets the order right.',
-    p: 'I’m Christopher Zúñiga, a software engineer in Costa Rica. At SMI I connect restaurants to delivery apps and AI ordering agents. At the University of Costa Rica I work on machine learning and computer architecture.',
+    h1: 'I turn AI models into working software.',
+    p: 'I’m Christopher Zúñiga, a software engineer and computer science student. I apply AI to real production problems, and at university I specialize in machine learning and artificial intelligence, well beyond the usual AI chat. I care about building systems their users can depend on, with sound engineering practices from start to finish.',
   },
   sim: {
     title: 'Send an order through the integration I built',
@@ -24,11 +24,19 @@ export const en = {
       dup: 'The second copy stops at the duplicate check. {app} gets its confirmation and the kitchen cooks once.',
       forged: 'The signature doesn’t match, so it is turned away before any order is created.',
     },
-    note: 'A simplified simulation with made-up orders. The real services run in production for SMI.',
+    note: 'A simplified simulation with made-up orders. I built the real services at SMI, where they went into production.',
+  },
+  cards: {
+    h2: 'Projects',
+    voice: ['Voice ordering agent', 'Takes orders by phone and WhatsApp', ['A large pizza, half and half', 'Finds the pizza and its price', 'Want the second one the same?']],
+    knee: ['Knee MRI', 'Locates a ligament in 3D scans'],
+    viz: ['Inside a neural network', 'Shows what a pose model looks for'],
+    integ: ['Delivery integrations', 'Turns three apps’ orders into one', 'Store'],
+    cpu: ['RISC-V processors', 'Two cores that reach the same answer'],
   },
   integ: {
     h2: 'Three delivery apps, one kitchen',
-    p: ['Uber Eats, Rappi and DiDi Food each send orders in their own format, sign them their own way and retry on their own schedule. I built a Node.js service for each one that turns all of that into a single kind of order the restaurant already understands.',
+    p: ['Uber Eats, Rappi and DiDi Food each send orders in their own format, sign them their own way and retry on their own schedule. At SMI I built a Node.js service for each one that turns all of that into a single kind of order the restaurant already understands.',
         'Menus travel the other way: the restaurant updates a product once and chooses which apps can sell it.'],
     facts: [['Security', 'Signed webhooks, compared in constant time'], ['Reliability', 'Each event is processed once, even when deliveries repeat'], ['Built with', 'Node.js, Express, MySQL, PHP, Docker']],
   },
@@ -57,7 +65,7 @@ export const en = {
   },
   voice: {
     h2: 'An ordering agent that answers the phone',
-    p: 'I built the backend that lets a Retell AI agent look up the menu, build an order and place it during a call. A Twilio bridge brings the same agent to WhatsApp. When something fails, it returns an error the agent can say out loud.',
+    p: 'At SMI I built the backend that lets a Retell AI agent look up the menu, build an order and place it during a call. A Twilio bridge brings the same agent to WhatsApp. When something fails, it returns an error the agent can say out loud.',
     chat: [
       ['them', 'Hi, a large pizza, half pepperoni, half Hawaiian.'],
       ['did', 'Finds the pizza, the size and both halves'],
@@ -87,23 +95,23 @@ export const en = {
   },
   about: {
     h2: 'About',
-    p: ['I like the part of software where systems that weren’t designed for each other have to agree. That’s delivery platforms and kitchens at work, and models and messy data at university.',
-        'I’m finishing a bachelor’s in computer science at the University of Costa Rica, expected in 2027. I live in San José and I’m open to relocating to the United States.'],
-    skills: [['Backend', 'Node.js, Express, PHP, REST APIs, webhooks, RabbitMQ'], ['AI and ML', 'PyTorch, scikit-learn, Retell AI, tool calling, MediaPipe'], ['Data', 'MySQL, PostgreSQL, MongoDB, ETL, GeoJSON'], ['Front end and mobile', 'Vue 3, Quasar, Capacitor'], ['Languages', 'Python, JavaScript, TypeScript, PHP, C, C++, C#, SQL']],
+    p: ['I like the step between a model that works in a test and software people can rely on. At SMI that meant giving a voice agent a backend that could take real orders. At university it means setting the success criteria first and reporting the ones I miss.',
+        'I’m finishing a bachelor’s in computer science at the University of Costa Rica, expected in 2027, and I live in San José.'],
+    skills: [['AI and ML', 'PyTorch, scikit-learn, Retell AI, tool calling, MediaPipe'], ['Backend', 'Node.js, Express, PHP, REST APIs, webhooks, RabbitMQ'], ['Data', 'MySQL, PostgreSQL, MongoDB, ETL, GeoJSON'], ['Front end and mobile', 'Vue 3, Quasar, Capacitor'], ['Languages', 'Python, JavaScript, TypeScript, PHP, C, C++, C#, SQL']],
   },
-  contact: { h2: 'Let’s talk', p: 'Write to me about a role, a project or anything you saw here.', email: 'Send an email', gh: 'GitHub profile' },
+  contact: { h2: 'Let’s talk', p: 'I’m looking for a role in applied AI, remote or in the United States. I’m open to relocating.', email: 'Send an email', gh: 'GitHub profile' },
   built: 'Built with',
 };
 
 export const es = {
   lang: 'es', path: 'es/', other: { lang: 'en', label: 'English', href: '../' },
-  title: 'Christopher Zúñiga, ingeniero de software',
-  description: 'Ingeniero de software en Costa Rica. Integraciones de delivery, agentes de IA para pedidos y sistemas de aprendizaje automático.',
+  title: 'Christopher Zúñiga, IA aplicada y software',
+  description: 'Ingeniero de software y estudiante de computación. Aplico IA y machine learning a problemas reales de producción.',
   skip: 'Ir al contenido',
   nav: { work: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
   hero: {
-    h1: 'Construyo software para que cada pedido llegue bien.',
-    p: 'Soy Christopher Zúñiga, ingeniero de software en Costa Rica. En SMI conecto restaurantes con apps de delivery y agentes de IA que toman pedidos. En la Universidad de Costa Rica trabajo en aprendizaje automático y arquitectura de computadoras.',
+    h1: 'Convierto modelos de IA en software que funciona.',
+    p: 'Soy Christopher Zúñiga, ingeniero de software y estudiante de computación. Aplico IA a problemas reales de producción, y en la universidad me especializo en machine learning e inteligencia artificial, más allá del típico chat con IA. Me interesa construir sistemas confiables para quien los usa, con buenas prácticas de desarrollo de principio a fin.',
   },
   sim: {
     title: 'Envía un pedido por la integración que construí',
@@ -117,11 +125,19 @@ export const es = {
       dup: 'La segunda copia se detiene en el control de duplicados. {app} recibe su confirmación y la cocina prepara un solo pedido.',
       forged: 'La firma no coincide, así que se rechaza antes de crear ningún pedido.',
     },
-    note: 'Simulación simplificada con pedidos inventados. Los servicios reales están en producción en SMI.',
+    note: 'Simulación simplificada con pedidos inventados. Construí los servicios reales en SMI, donde llegaron a producción.',
+  },
+  cards: {
+    h2: 'Proyectos',
+    voice: ['Agente de voz para pedidos', 'Toma pedidos por teléfono y WhatsApp', ['Una pizza grande, mitad y mitad', 'Encuentra la pizza y su precio', '¿Quiere la segunda igual?']],
+    knee: ['Resonancia de rodilla', 'Localiza un ligamento en 3D'],
+    viz: ['Dentro de una red neuronal', 'Muestra qué busca un modelo de pose'],
+    integ: ['Integraciones de delivery', 'Une los pedidos de tres apps en uno', 'Tienda'],
+    cpu: ['Procesadores RISC-V', 'Dos núcleos que llegan a la misma respuesta'],
   },
   integ: {
     h2: 'Tres apps de delivery, una sola cocina',
-    p: ['Uber Eats, Rappi y DiDi Food envían pedidos en su propio formato, los firman a su manera y reintentan a su ritmo. Construí un servicio en Node.js para cada una que convierte todo eso en un único tipo de pedido que el restaurante ya entiende.',
+    p: ['Uber Eats, Rappi y DiDi Food envían pedidos en su propio formato, los firman a su manera y reintentan a su ritmo. En SMI construí un servicio en Node.js para cada una que convierte todo eso en un único tipo de pedido que el restaurante ya entiende.',
         'Los menús viajan en sentido contrario: el restaurante actualiza un producto una vez y elige en qué apps se vende.'],
     facts: [['Seguridad', 'Webhooks firmados, comparados en tiempo constante'], ['Confiabilidad', 'Cada evento se procesa una vez, aunque la entrega se repita'], ['Tecnologías', 'Node.js, Express, MySQL, PHP, Docker']],
   },
@@ -150,7 +166,7 @@ export const es = {
   },
   voice: {
     h2: 'Un agente que contesta el teléfono y toma el pedido',
-    p: 'Construí el backend que permite a un agente de Retell AI consultar el menú, armar un pedido y registrarlo durante la llamada. Un puente con Twilio lleva el mismo agente a WhatsApp. Cuando algo falla, devuelve un error que el agente puede decir en voz alta.',
+    p: 'En SMI construí el backend que permite a un agente de Retell AI consultar el menú, armar un pedido y registrarlo durante la llamada. Un puente con Twilio lleva el mismo agente a WhatsApp. Cuando algo falla, devuelve un error que el agente puede decir en voz alta.',
     chat: [
       ['them', 'Hola, una pizza grande, mitad pepperoni y mitad hawaiana.'],
       ['did', 'Encuentra la pizza, el tamaño y las dos mitades'],
@@ -179,10 +195,10 @@ export const es = {
   },
   about: {
     h2: 'Sobre mí',
-    p: ['Me gusta la parte del software donde sistemas que no fueron diseñados para entenderse tienen que ponerse de acuerdo. En el trabajo son plataformas de delivery y cocinas; en la universidad, modelos y datos desordenados.',
-        'Estoy terminando el bachillerato en computación en la Universidad de Costa Rica, previsto para 2027. Vivo en San José y estoy dispuesto a mudarme a Estados Unidos.'],
-    skills: [['Backend', 'Node.js, Express, PHP, APIs REST, webhooks, RabbitMQ'], ['IA y ML', 'PyTorch, scikit-learn, Retell AI, tool calling, MediaPipe'], ['Datos', 'MySQL, PostgreSQL, MongoDB, ETL, GeoJSON'], ['Front end y móvil', 'Vue 3, Quasar, Capacitor'], ['Lenguajes', 'Python, JavaScript, TypeScript, PHP, C, C++, C#, SQL']],
+    p: ['Me gusta el paso entre un modelo que funciona en una prueba y un software en el que la gente puede confiar. En SMI eso fue darle a un agente de voz un backend capaz de tomar pedidos reales. En la universidad es fijar primero los criterios de éxito y reportar los que no cumplo.',
+        'Estoy terminando el bachillerato en computación en la Universidad de Costa Rica, previsto para 2027, y vivo en San José.'],
+    skills: [['IA y ML', 'PyTorch, scikit-learn, Retell AI, tool calling, MediaPipe'], ['Backend', 'Node.js, Express, PHP, APIs REST, webhooks, RabbitMQ'], ['Datos', 'MySQL, PostgreSQL, MongoDB, ETL, GeoJSON'], ['Front end y móvil', 'Vue 3, Quasar, Capacitor'], ['Lenguajes', 'Python, JavaScript, TypeScript, PHP, C, C++, C#, SQL']],
   },
-  contact: { h2: 'Hablemos', p: 'Escríbeme sobre un puesto, un proyecto o cualquier cosa que hayas visto aquí.', email: 'Enviar un correo', gh: 'Perfil de GitHub' },
+  contact: { h2: 'Hablemos', p: 'Busco un puesto en IA aplicada, remoto o en Estados Unidos. Tengo disponibilidad para mudarme.', email: 'Enviar un correo', gh: 'Perfil de GitHub' },
   built: 'Hecho con',
 };

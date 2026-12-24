@@ -7,11 +7,11 @@
   --gap: clamp(6rem, 12vw, 10rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 3.75rem; -webkit-text-size-adjust: 100%; }
 body { font: 400 1.125rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.wrap { width: min(100% - 2 * clamp(1.25rem, 2.2vw, 2rem), 110rem); margin-inline: auto; }
 h1, h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
-h1 { font-size: clamp(2.75rem, 7.6vw, 6rem); max-width: 13ch; }
+h1 { font-size: clamp(2.75rem, 7.6vw, 6rem); max-width: 17ch; }
 h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); max-width: 17ch; }
 p { max-width: 62ch; text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
@@ -42,11 +42,49 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .seg input:checked + span { background: var(--pine); color: #fff; }
 .seg input:focus-visible + span { outline: 3px solid var(--marigold); outline-offset: 2px; }
 
-.hero { padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2.5rem, 5vw, 4rem); }
-.lead { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; margin-top: 1.75rem; max-width: 56ch; color: var(--slate); }
+.hero { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.25rem, 3.5vw, 3rem); }
 
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.25rem 1.25rem; }
+.card { grid-column: span 2; text-decoration: none; border-radius: 28px; }
+.c-voice, .c-knee { grid-column: span 3; }
+.card h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; margin-top: 1rem; }
+.card p { color: var(--slate); }
+.card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.card:focus-visible { border-radius: 28px; }
+.pre { height: clamp(210px, 21vw, 340px); border-radius: 28px; overflow: hidden; background: var(--fog); display: grid; place-items: center; }
+.pre svg { width: 100%; height: 100%; padding: 1.25rem; font: 500 15px "Schibsted Grotesk", sans-serif; text-anchor: middle; }
+.c-knee .pre { background: var(--ink); }
+.c-knee circle { fill: var(--marigold); } .c-knee .miss { fill: #7d948b; }
+.goal-l, .floor { stroke: #6d877d; stroke-width: 1.5; } .goal-l { stroke-dasharray: 5 5; }
+.c-viz .pre { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; background: none; place-items: stretch; }
+.c-viz img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.wire { fill: none; stroke: #c3d0ca; stroke-width: 3; }
+.app { fill: #fff; } .store { fill: var(--pine); } .c-integ text { fill: var(--ink); } .c-integ .on { fill: #fff; }
+.tok { fill: var(--marigold); offset-distance: 45%; }
+.c-cpu .p0 { fill: #fff; } .c-cpu .p1 { fill: #bfd5cb; } .c-cpu .p2 { fill: var(--marigold); } .c-cpu .p3 { fill: var(--pine); }
+.c-voice .pre { background: var(--pine); }
+.mini { width: min(88%, 27rem); display: flex; flex-direction: column; gap: .7rem; line-height: 1.35; }
+.mini span { padding: .65rem 1.05rem; border-radius: 1.2rem; }
+.mini .them { align-self: end; background: var(--marigold); border-bottom-right-radius: 5px; }
+.mini .did { padding: 0 0 0 .9rem; border-radius: 0; border-left: 3px solid var(--marigold); color: #d3e2db; font-size: 1rem; }
+.mini .me { margin: 0; align-self: start; font-weight: 400; background: #fff; border-bottom-left-radius: 5px; }
+@media (hover: hover) {
+  .card:is(:hover, :focus-visible) :is(.mini span, .pre img, rect[style]) { animation: appear .5s var(--ease) both; }
+  .card:is(:hover, :focus-visible) :is(.mini, .pre) > :nth-child(2) { animation-delay: .3s; }
+  .card:is(:hover, :focus-visible) :is(.mini, .pre) > :nth-child(3) { animation-delay: .6s; }
+  .card:is(:hover, :focus-visible) :is(.mini, .pre) > :nth-child(4) { animation-delay: .9s; }
+  .card:is(:hover, :focus-visible) rect[style] { animation-delay: calc(var(--i) * .11s - .11s); }
+  .c-knee:is(:hover, :focus-visible) circle { animation: settle 1.2s var(--ease) both; }
+  .c-integ:is(:hover, :focus-visible) .tok { animation: ride 1.1s var(--ease) calc(var(--i) * .25s) both; }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+@keyframes settle { from { transform: translate(var(--x), var(--y)); fill: #7d948b; } }
+@keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.lead { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.5; margin-top: 1.75rem; max-width: 66ch; color: var(--slate); }
+
+.sim-wrap { grid-column: 1 / -1; margin-top: 2rem; }
 .sim { background: var(--fog); border-radius: 28px; padding: clamp(1.5rem, 4vw, 3rem); }
-.sim h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -.02em; max-width: none; }
+.sim h3 { font-weight: 600; line-height: 1.15; font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -.02em; max-width: none; }
 .sim-wrap > .fine { margin: 1rem clamp(1.5rem, 4vw, 3rem) 0; }
 .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1.25rem 1.5rem; margin-top: 1.5rem; }
 legend { font-size: .9375rem; color: var(--slate); margin-bottom: .4rem; padding: 0; }
@@ -85,6 +123,7 @@ dl { margin: 0; } dd { margin: 0; } dt { font-weight: 600; }
 .foot a { color: #fff; }
 
 .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; align-items: center; padding-block: var(--gap); }
+.chat { max-width: 42rem; margin-left: auto; }
 .voice h2 + p, .viz h2 + p { margin-top: 1.5rem; }
 .voice .fine, .viz p + p { margin-top: 1.1rem; }
 .chat { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
@@ -109,11 +148,12 @@ td span { display: grid; place-items: center; height: 100%; border-radius: 8px; 
 td.off span { opacity: 0; transform: translateX(-12px); }
 thead th.now { color: var(--ink); font-weight: 800; }
 
-.viz { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem 4rem; align-items: center; padding-block: var(--gap); }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 28px; overflow: hidden; }
+.viz { background: var(--fog); }
+.viz > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; align-items: center; }
+.tiles { max-width: 44rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 28px; overflow: hidden; }
 .tiles img { display: block; width: 100%; height: auto; }
 
-.more { padding-bottom: 2rem; } .more h2 { margin-bottom: 2rem; }
+.more { padding-top: var(--gap); padding-bottom: 2rem; } .more h2 { margin-bottom: 2rem; }
 details { interpolate-size: allow-keywords; border-top: 1px solid #ccd6d1; }
 details:last-child { border-bottom: 1px solid #ccd6d1; }
 summary { display: flex; align-items: baseline; gap: .25rem 2rem; padding-block: 1.35rem; cursor: pointer; list-style: none; }
@@ -136,8 +176,9 @@ details[open]::details-content { height: auto; opacity: 1; }
 
 @media (max-width: 800px) {
   .bar nav { gap: 1.1rem; }
-  .bar a[href="#about"], .bar a[href="#work"] { display: none; }
-  .integ, .about, .voice, .viz, .panel .head, .foot, .facts { grid-template-columns: 1fr; }
+  .bar a[href="#about"] { display: none; }
+  .cards { grid-template-columns: 1fr; } .card.card { grid-column: auto; }
+  .integ, .about, .voice, .viz > .wrap, .panel .head, .foot, .facts { grid-template-columns: 1fr; }
   .skills { grid-column: auto; } .skills div { grid-template-columns: 1fr; gap: 0; }
   .sim .seg { display: flex; border-radius: 1.4rem; }
   .track { grid-template-columns: 1fr; gap: 1.1rem; }
@@ -151,7 +192,7 @@ details[open]::details-content { height: auto; opacity: 1; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .knee, .cpu { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .knee, .viz, .cpu { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     @keyframes widen { from { clip-path: inset(0 5% round 40px); } to { clip-path: inset(0 0 round 0px); } }
   }
 }
