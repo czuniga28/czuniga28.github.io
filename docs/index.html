@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christopher Zúñiga, software engineer</title>
+<meta name="description" content="Software engineer in Costa Rica building delivery integrations, AI ordering agents and machine learning systems.">
+<meta property="og:title" content="Christopher Zúñiga, software engineer">
+<meta property="og:description" content="Software engineer in Costa Rica building delivery integrations, AI ordering agents and machine learning systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://czuniga28.github.io/">
+<link rel="canonical" href="https://czuniga28.github.io/">
+<link rel="alternate" hreflang="en" href="https://czuniga28.github.io/">
+<link rel="alternate" hreflang="es" href="https://czuniga28.github.io/es/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav class="wrap">
+  <a class="me" href="#top">Christopher Zúñiga</a>
+  <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <a class="lang" href="es/" lang="es" hreflang="es">Español</a>
+</nav></header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <h1>I build software that gets the order right.</h1>
+  <p class="lead">I’m Christopher Zúñiga, a software engineer in Costa Rica. At SMI I connect restaurants to delivery apps and AI ordering agents. At the University of Costa Rica I work on machine learning and computer architecture.</p>
+</section>
+
+<section class="sim-wrap wrap" aria-labelledby="sim-t">
+  <form class="sim" id="sim">
+    <h2 id="sim-t">Send an order through the integration I built</h2>
+    <div class="controls">
+      <fieldset><legend>Delivery app</legend><div class="seg"><label><input type="radio" name="app" value="Uber Eats" checked><span>Uber Eats</span></label><label><input type="radio" name="app" value="Rappi"><span>Rappi</span></label><label><input type="radio" name="app" value="DiDi Food"><span>DiDi Food</span></label></div></fieldset>
+      <fieldset><legend>What arrives</legend><div class="seg"><label><input type="radio" name="case" value="ok" checked><span>A normal order</span></label><label><input type="radio" name="case" value="dup"><span>The same order twice</span></label><label><input type="radio" name="case" value="forged"><span>A forged order</span></label></div></fieldset>
+      <button class="btn" type="submit">Send order</button>
+    </div>
+    <ol class="track"><li><i></i><span>Received</span></li><li><i></i><span>Signature check</span></li><li><i></i><span>Duplicate check</span></li><li><i></i><span>Products matched</span></li><li><i></i><span>In the store system</span></li><li class="token" aria-hidden="true"></li></ol>
+    <p class="outcome" role="status">Pick what arrives, then send it.</p>
+  </form>
+  <p class="fine">A simplified simulation with made-up orders. The real services run in production for SMI.</p>
+</section>
+
+<section class="integ wrap" id="work">
+  <h2>Three delivery apps, one kitchen</h2>
+  <div class="prose"><p>Uber Eats, Rappi and DiDi Food each send orders in their own format, sign them their own way and retry on their own schedule. I built a Node.js service for each one that turns all of that into a single kind of order the restaurant already understands.</p><p>Menus travel the other way: the restaurant updates a product once and chooses which apps can sell it.</p></div>
+  <dl class="facts"><div><dt>Security</dt><dd>Signed webhooks, compared in constant time</dd></div><div><dt>Reliability</dt><dd>Each event is processed once, even when deliveries repeat</dd></div><div><dt>Built with</dt><dd>Node.js, Express, MySQL, PHP, Docker</dd></div></dl>
+</section>
+
+<section class="panel knee" aria-labelledby="knee-t"><div class="wrap">
+  <div class="head"><h2 id="knee-t">Finding a ligament in a knee MRI</h2><p>My machine learning project locates the anterior cruciate ligament in 3D. Each dot is one of 153 test scans the model had never seen, placed by how well the predicted box overlaps the real one.</p></div>
+  <fieldset class="seg dark"><legend class="sr">Finding a ligament in a knee MRI</legend><label><input type="radio" name="knee" value="m" checked><span>Trained model</span></label><label><input type="radio" name="knee" value="b"><span>Fixed box</span></label></fieldset>
+  <div class="plot" id="plot" aria-hidden="true"><div class="goal"><span>Target, 0.5</span></div></div>
+  <div class="axis" aria-hidden="true"><span>No overlap</span><span>Perfect overlap</span></div>
+  <p class="read" id="knee-read" role="status"></p>
+  <div class="foot"><p>I set the success criteria before seeing results and ran the test set once. Two seeds, averaged. The gap between training and validation missed its limit (0.107 against 0.1), and the paper says so.</p><p>Built with PyTorch, ResNet-18, Optuna, Grad-CAM.<br><a href="https://github.com/czuniga28/KneeMRI_Detection">Code and paper on GitHub</a></p></div>
+</div></section>
+
+<section class="voice wrap" aria-labelledby="voice-t">
+  <div><h2 id="voice-t">An ordering agent that answers the phone</h2><p>I built the backend that lets a Retell AI agent look up the menu, build an order and place it during a call. A Twilio bridge brings the same agent to WhatsApp. When something fails, it returns an error the agent can say out loud.</p><p class="fine">Built with PHP, Retell AI, Twilio, MySQL.</p></div>
+  <figure><ul class="chat"><li class="them">Hi, a large pizza, half pepperoni, half Hawaiian.</li><li class="did">Finds the pizza, the size and both halves</li><li class="me">Large, half and half. It’s two for one today. Want the second one the same?</li><li class="them">Yes, for pickup.</li><li class="did">Builds the order, applies the promotion, places it</li><li class="me">Done. I’ll send you the total now.</li></ul><figcaption class="fine">Example conversation</figcaption></figure>
+</section>
+
+<section class="panel cpu" aria-labelledby="cpu-t"><div class="wrap">
+  <div class="head"><h2 id="cpu-t">Two processors, the same answer</h2><p>I wrote two RISC-V cores in C for Intel Simics. One finishes an instruction per cycle. The other overlaps four stages, and has to throw work away when a branch goes somewhere else. Both pass the same 16 test programs, checked against LLVM and Unicorn.</p></div>
+  <div class="cpu-ctl"><button class="btn" id="cpu-play" type="button">Run the program</button>
+    <label>Cycle <output id="cpu-out">9</output><input id="cpu-range" type="range" min="1" max="9" value="9"></label></div>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cpu-t"><table id="pipe">
+    <thead><tr><th scope="col">Instruction</th><th scope="col" data-c="1">1</th><th scope="col" data-c="2">2</th><th scope="col" data-c="3">3</th><th scope="col" data-c="4">4</th><th scope="col" data-c="5">5</th><th scope="col" data-c="6">6</th><th scope="col" data-c="7">7</th><th scope="col" data-c="8">8</th><th scope="col" data-c="9">9</th></tr></thead>
+    <tbody><tr><th scope="row">addi x1, x0, 3</th><td data-c="1" class="s0"><span>Fetch</span></td><td data-c="2" class="s1"><span>Decode</span></td><td data-c="3" class="s2"><span>Execute</span></td><td data-c="4" class="s3"><span>Write back</span></td><td data-c="5"></td><td data-c="6"></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x2, x0, 3</th><td data-c="1"></td><td data-c="2" class="s0"><span>Fetch</span></td><td data-c="3" class="s1"><span>Decode</span></td><td data-c="4" class="s2"><span>Execute</span></td><td data-c="5" class="s3"><span>Write back</span></td><td data-c="6"></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">beq x1, x2, 12</th><td data-c="1"></td><td data-c="2"></td><td data-c="3" class="s0"><span>Fetch</span></td><td data-c="4" class="s1"><span>Decode</span></td><td data-c="5" class="s2"><span>Execute</span></td><td data-c="6" class="s3"><span>Write back</span></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x31, x31, 1</th><td data-c="1"></td><td data-c="2"></td><td data-c="3"></td><td data-c="4" class="s0"><span>Fetch</span></td><td data-c="5" class="s1"><span>Decode</span></td><td data-c="6" class="drop"><span>Discarded</span></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x31, x31, 1</th><td data-c="1"></td><td data-c="2"></td><td data-c="3"></td><td data-c="4"></td><td data-c="5" class="s0"><span>Fetch</span></td><td data-c="6" class="drop"><span>Discarded</span></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x3, x0, 4</th><td data-c="1"></td><td data-c="2"></td><td data-c="3"></td><td data-c="4"></td><td data-c="5"></td><td data-c="6" class="s0"><span>Fetch</span></td><td data-c="7" class="s1"><span>Decode</span></td><td data-c="8" class="s2"><span>Execute</span></td><td data-c="9" class="s3"><span>Write back</span></td></tr></tbody></table></div>
+  <p class="read" id="cpu-note" role="status">Done: 4 instructions in 9 cycles. 3 to fill the pipeline, 2 lost to the branch.</p>
+  <p><a href="https://github.com/czuniga28/rv32i-project">Code on GitHub</a></p>
+</div></section>
+
+<section class="viz wrap" aria-labelledby="viz-t">
+  <div class="tiles"><img src="assets/channel-1.webp" width="480" height="480" loading="lazy" alt="Synthetic image that maximizes channel 2044: interlaced organic textures"><img src="assets/channel-2.webp" width="480" height="480" loading="lazy" alt="Synthetic image that maximizes channel 1747: interlaced organic textures"><img src="assets/channel-3.webp" width="480" height="480" loading="lazy" alt="Synthetic image that maximizes channel 1776: interlaced organic textures"><img src="assets/channel-4.webp" width="480" height="480" loading="lazy" alt="Synthetic image that maximizes channel 1728: interlaced organic textures"></div>
+  <div><h2 id="viz-t">Asking a neural network what it looks for</h2><p>These images were generated to excite single channels deep inside a pose detection network. The question was whether they would show clean detectors for limbs. What came out was a tangle of textures.</p><p>Then I added noise only to the background. That alone caused about 58% of the change that full-image noise did: the network leans on the scene as well as the body.</p><p><a href="https://github.com/czuniga28/feature-viz-pose-audit">Code on GitHub</a></p></div>
+</section>
+
+<section class="more wrap" aria-labelledby="more-t">
+  <h2 id="more-t">More work</h2>
+  <details><summary><span class="t">Mobile ordering apps</span><span class="k">SMI, 2024 to 2026</span></summary><div class="body"><p>iOS, Android and web apps for two restaurant chains in Latin America. I worked on checkout, card payments with 3-D Secure, delivery through Uber Direct with automatic refunds when a courier can’t be booked, and the product screens.</p><p class="fine">Built with Vue 3, Quasar, Capacitor, Pinia.</p></div></details>
+  <details><summary><span class="t">Network attack detection inside the switch</span><span class="k">University, team of two, 2026</span></summary><div class="body"><p>A P4 program that spots port scans, floods and SYN floods as packets pass, without asking a controller. I wrote the data plane and the test network. In four emulated scenarios it caught every attacker and blocked no legitimate host, although latency rose sharply under the mixed attack.</p><p class="fine">Built with P4, BMv2, Mininet, Python. <a href="https://github.com/czuniga28/etapa3_proyecto">View on GitHub</a></p></div></details>
+  <details><summary><span class="t">Exercise form classifier</span><span class="k">University, team of two, 2026</span></summary><div class="body"><p>Tells correct from incorrect squats, pull-ups and deadlifts on video. F1 of 0.81 and 74% accuracy on a small test set of 19 videos. I implemented the convolution by hand to understand it.</p><p class="fine">Built with PyTorch, MediaPipe, OpenCV. <a href="https://github.com/czuniga28/proyecto-ia-ejercicios">View on GitHub</a></p></div></details>
+  <details><summary><span class="t">Payroll platform</span><span class="k">University, team project, 2025</span></summary><div class="body"><p>A web app for companies to manage employees, benefits and payroll. I built payroll generation, the deductions engine and the PDF and Excel reports, with unit and UI tests.</p><p class="fine">Built with ASP.NET Core, Vue, SQL Server. <a href="https://github.com/ChinoKiller/CI0128-2025-02-ImparablesIII">View on GitHub</a></p></div></details>
+  <details><summary><span class="t">Survey data warehouse</span><span class="k">University, team of four, 2026</span></summary><div class="body"><p>Brings survey answers from CSV, a relational database and JSON into one star schema for analysis. I designed the dimensions and facts, the JSON extractor and part of the dashboards.</p><p class="fine">Built with Python, PostgreSQL, Metabase, Docker. <a href="https://github.com/czuniga28/CI0141-proyecto2">View on GitHub</a></p></div></details>
+</section>
+
+<section class="about wrap" id="about">
+  <h2>About</h2>
+  <div class="prose"><p>I like the part of software where systems that weren’t designed for each other have to agree. That’s delivery platforms and kitchens at work, and models and messy data at university.</p><p>I’m finishing a bachelor’s in computer science at the University of Costa Rica, expected in 2027. I live in San José and I’m open to relocating to the United States.</p></div>
+  <dl class="skills"><div><dt>Backend</dt><dd>Node.js, Express, PHP, REST APIs, webhooks, RabbitMQ</dd></div><div><dt>AI and ML</dt><dd>PyTorch, scikit-learn, Retell AI, tool calling, MediaPipe</dd></div><div><dt>Data</dt><dd>MySQL, PostgreSQL, MongoDB, ETL, GeoJSON</dd></div><div><dt>Front end and mobile</dt><dd>Vue 3, Quasar, Capacitor</dd></div><div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, PHP, C, C++, C#, SQL</dd></div></dl>
+</section>
+</main>
+
+<footer class="panel end" id="contact"><div class="wrap">
+  <h2>Let’s talk</h2><p>Write to me about a role, a project or anything you saw here.</p>
+  <p class="acts"><a class="btn" href="mailto:chrisz.28052003@gmail.com">Send an email</a><a href="https://github.com/czuniga28">GitHub profile</a></p>
+</div></footer>
+<script type="application/json" id="data">{"sim":{"title":"Send an order through the integration I built","from":"Delivery app","what":"What arrives","cases":{"ok":"A normal order","dup":"The same order twice","forged":"A forged order"},"send":"Send order","sending":"Sending…","stations":["Received","Signature check","Duplicate check","Products matched","In the store system"],"out":{"idle":"Pick what arrives, then send it.","ok":"The restaurant has the order from {app}, with every product matched to its own catalog.","dup":"The second copy stops at the duplicate check. {app} gets its confirmation and the kitchen cooks once.","forged":"The signature doesn’t match, so it is turned away before any order is created."},"note":"A simplified simulation with made-up orders. The real services run in production for SMI."},"knee":{"b":"A fixed box in the average position reaches the target on {n} of 153 scans.","m":"The trained model reaches the target on {n} of 153, with a mean overlap of 0.70."},"notes":{"1":"The first instruction is fetched.","2":"The second enters while the first is decoded.","3":"The branch is fetched.","4":"All four stages are busy. The core guesses the branch won’t be taken.","5":"The branch is taken, so the two instructions behind it will be discarded.","6":"Fetching restarts at the branch target.","7":"The target instruction is decoded.","8":"It executes.","9":"Done: 4 instructions in 9 cycles. 3 to fill the pipeline, 2 lost to the branch."},"iou":[[0.221,0.632],[0.323,0.441],[0.049,0.796],[0.298,0.51],[0.369,0.736],[0,0.841],[0.51,0.755],[0.548,0.59],[0.541,0.712],[0.366,0.72],[0.21,0.762],[0.15,0.639],[0.426,0.604],[0,0.546],[0.291,0.669],[0.265,0.85],[0.554,0.481],[0.34,0.715],[0.461,0.876],[0.539,0.827],[0.326,0.54],[0.571,0.827],[0.315,0.692],[0.617,0.877],[0.213,0.569],[0.296,0.85],[0.393,0.674],[0.351,0.66],[0,0.852],[0.232,0.608],[0.113,0.488],[0.318,0.742],[0.643,0.807],[0.79,0.836],[0.337,0.706],[0,0.471],[0.676,0.452],[0.601,0.656],[0.378,0.594],[0.348,0.757],[0.258,0.417],[0.217,0.345],[0.106,0.315],[0.125,0.595],[0.292,0.72],[0.692,0.674],[0.31,0.64],[0.353,0.541],[0.549,0.669],[0.308,0.598],[0.399,0.713],[0.261,0.868],[0.27,0.645],[0.198,0.752],[0.311,0.697],[0.385,0.625],[0.326,0.855],[0.127,0.72],[0.205,0.82],[0.231,0.848],[0.76,0.742],[0.497,0.465],[0.171,0.739],[0.244,0.718],[0.208,0.747],[0.302,0.792],[0.156,0.676],[0.356,0.665],[0.515,0.848],[0.579,0.681],[0.14,0.519],[0.472,0.849],[0.475,0.757],[0.745,0.815],[0.571,0.759],[0.411,0.737],[0.322,0.891],[0.338,0.745],[0.285,0.67],[0.445,0.778],[0.524,0.665],[0.371,0.791],[0.474,0.744],[0.636,0.886],[0.291,0.637],[0.444,0.892],[0.333,0.747],[0.581,0.599],[0.478,0.588],[0.418,0.612],[0.395,0.563],[0.145,0.775],[0.438,0.716],[0.578,0.74],[0.284,0.751],[0.485,0.726],[0.334,0.799],[0.295,0.878],[0.241,0.677],[0.384,0.461],[0.558,0.665],[0.271,0.681],[0.565,0.799],[0.578,0.784],[0.495,0.676],[0.204,0.655],[0.562,0.684],[0.268,0.608],[0.632,0.797],[0.385,0.815],[0,0.427],[0.591,0.589],[0.529,0.517],[0.468,0.515],[0.229,0.771],[0.648,0.67],[0.494,0.629],[0.445,0.642],[0.271,0.881],[0.739,0.618],[0.749,0.646],[0.484,0.654],[0.532,0.718],[0.284,0.493],[0.217,0.757],[0.419,0.666],[0.717,0.744],[0.711,0.549],[0.337,0.377],[0.429,0.797],[0.434,0.842],[0.178,0.93],[0.418,0.705],[0.416,0.818],[0.339,0.516],[0.106,0.715],[0.243,0.913],[0.489,0.88],[0.506,0.841],[0.597,0.448],[0.377,0.838],[0.38,0.749],[0.419,0.795],[0.486,0.612],[0.224,0.761],[0.336,0.828],[0.241,0.816],[0.731,0.833],[0.442,0.838],[0.649,0.921],[0.55,0.747],[0.313,0.862],[0.705,0.683]]}</script>
+</body>
+</html>

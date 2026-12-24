@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christopher Zúñiga, ingeniero de software</title>
+<meta name="description" content="Ingeniero de software en Costa Rica. Integraciones de delivery, agentes de IA para pedidos y sistemas de aprendizaje automático.">
+<meta property="og:title" content="Christopher Zúñiga, ingeniero de software">
+<meta property="og:description" content="Ingeniero de software en Costa Rica. Integraciones de delivery, agentes de IA para pedidos y sistemas de aprendizaje automático.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://czuniga28.github.io/es/">
+<link rel="canonical" href="https://czuniga28.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://czuniga28.github.io/">
+<link rel="alternate" hreflang="es" href="https://czuniga28.github.io/es/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="bar"><nav class="wrap">
+  <a class="me" href="#top">Christopher Zúñiga</a>
+  <a href="#work">Proyectos</a><a href="#about">Sobre mí</a><a href="#contact">Contacto</a>
+  <a class="lang" href="../" lang="en" hreflang="en">English</a>
+</nav></header>
+
+<main id="main">
+<section class="hero wrap" id="top">
+  <h1>Construyo software para que cada pedido llegue bien.</h1>
+  <p class="lead">Soy Christopher Zúñiga, ingeniero de software en Costa Rica. En SMI conecto restaurantes con apps de delivery y agentes de IA que toman pedidos. En la Universidad de Costa Rica trabajo en aprendizaje automático y arquitectura de computadoras.</p>
+</section>
+
+<section class="sim-wrap wrap" aria-labelledby="sim-t">
+  <form class="sim" id="sim">
+    <h2 id="sim-t">Envía un pedido por la integración que construí</h2>
+    <div class="controls">
+      <fieldset><legend>App de delivery</legend><div class="seg"><label><input type="radio" name="app" value="Uber Eats" checked><span>Uber Eats</span></label><label><input type="radio" name="app" value="Rappi"><span>Rappi</span></label><label><input type="radio" name="app" value="DiDi Food"><span>DiDi Food</span></label></div></fieldset>
+      <fieldset><legend>Qué llega</legend><div class="seg"><label><input type="radio" name="case" value="ok" checked><span>Un pedido normal</span></label><label><input type="radio" name="case" value="dup"><span>El mismo pedido dos veces</span></label><label><input type="radio" name="case" value="forged"><span>Un pedido falsificado</span></label></div></fieldset>
+      <button class="btn" type="submit">Enviar pedido</button>
+    </div>
+    <ol class="track"><li><i></i><span>Recibido</span></li><li><i></i><span>Verificación de firma</span></li><li><i></i><span>Control de duplicados</span></li><li><i></i><span>Productos identificados</span></li><li><i></i><span>En el sistema de la tienda</span></li><li class="token" aria-hidden="true"></li></ol>
+    <p class="outcome" role="status">Elige qué llega y envíalo.</p>
+  </form>
+  <p class="fine">Simulación simplificada con pedidos inventados. Los servicios reales están en producción en SMI.</p>
+</section>
+
+<section class="integ wrap" id="work">
+  <h2>Tres apps de delivery, una sola cocina</h2>
+  <div class="prose"><p>Uber Eats, Rappi y DiDi Food envían pedidos en su propio formato, los firman a su manera y reintentan a su ritmo. Construí un servicio en Node.js para cada una que convierte todo eso en un único tipo de pedido que el restaurante ya entiende.</p><p>Los menús viajan en sentido contrario: el restaurante actualiza un producto una vez y elige en qué apps se vende.</p></div>
+  <dl class="facts"><div><dt>Seguridad</dt><dd>Webhooks firmados, comparados en tiempo constante</dd></div><div><dt>Confiabilidad</dt><dd>Cada evento se procesa una vez, aunque la entrega se repita</dd></div><div><dt>Tecnologías</dt><dd>Node.js, Express, MySQL, PHP, Docker</dd></div></dl>
+</section>
+
+<section class="panel knee" aria-labelledby="knee-t"><div class="wrap">
+  <div class="head"><h2 id="knee-t">Encontrar un ligamento en una resonancia de rodilla</h2><p>Mi proyecto de aprendizaje automático localiza en 3D el ligamento cruzado anterior. Cada punto es una de 153 resonancias de prueba que el modelo nunca había visto, ubicada según cuánto coincide la caja predicha con la real.</p></div>
+  <fieldset class="seg dark"><legend class="sr">Encontrar un ligamento en una resonancia de rodilla</legend><label><input type="radio" name="knee" value="m" checked><span>Modelo entrenado</span></label><label><input type="radio" name="knee" value="b"><span>Caja fija</span></label></fieldset>
+  <div class="plot" id="plot" aria-hidden="true"><div class="goal"><span>Meta, 0.5</span></div></div>
+  <div class="axis" aria-hidden="true"><span>Sin coincidencia</span><span>Coincidencia perfecta</span></div>
+  <p class="read" id="knee-read" role="status"></p>
+  <div class="foot"><p>Fijé los criterios de éxito antes de ver resultados y evalué la prueba una sola vez. Promedio de dos semillas. La brecha entre entrenamiento y validación superó su límite (0.107 contra 0.1), y el artículo lo reporta.</p><p>Hecho con PyTorch, ResNet-18, Optuna, Grad-CAM.<br><a href="https://github.com/czuniga28/KneeMRI_Detection">Código y artículo en GitHub</a></p></div>
+</div></section>
+
+<section class="voice wrap" aria-labelledby="voice-t">
+  <div><h2 id="voice-t">Un agente que contesta el teléfono y toma el pedido</h2><p>Construí el backend que permite a un agente de Retell AI consultar el menú, armar un pedido y registrarlo durante la llamada. Un puente con Twilio lleva el mismo agente a WhatsApp. Cuando algo falla, devuelve un error que el agente puede decir en voz alta.</p><p class="fine">Hecho con PHP, Retell AI, Twilio, MySQL.</p></div>
+  <figure><ul class="chat"><li class="them">Hola, una pizza grande, mitad pepperoni y mitad hawaiana.</li><li class="did">Encuentra la pizza, el tamaño y las dos mitades</li><li class="me">Grande, mitad y mitad. Hoy está al dos por uno. ¿Quiere la segunda igual?</li><li class="them">Sí, para recoger.</li><li class="did">Arma el pedido, aplica la promoción y lo registra</li><li class="me">Listo. Ya le envío el total.</li></ul><figcaption class="fine">Conversación de ejemplo</figcaption></figure>
+</section>
+
+<section class="panel cpu" aria-labelledby="cpu-t"><div class="wrap">
+  <div class="head"><h2 id="cpu-t">Dos procesadores, la misma respuesta</h2><p>Escribí dos núcleos RISC-V en C para Intel Simics. Uno termina una instrucción por ciclo. El otro superpone cuatro etapas y tiene que descartar trabajo cuando un salto cambia el camino. Ambos pasan los mismos 16 programas de prueba, verificados contra LLVM y Unicorn.</p></div>
+  <div class="cpu-ctl"><button class="btn" id="cpu-play" type="button">Ejecutar el programa</button>
+    <label>Ciclo <output id="cpu-out">9</output><input id="cpu-range" type="range" min="1" max="9" value="9"></label></div>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="cpu-t"><table id="pipe">
+    <thead><tr><th scope="col">Instrucción</th><th scope="col" data-c="1">1</th><th scope="col" data-c="2">2</th><th scope="col" data-c="3">3</th><th scope="col" data-c="4">4</th><th scope="col" data-c="5">5</th><th scope="col" data-c="6">6</th><th scope="col" data-c="7">7</th><th scope="col" data-c="8">8</th><th scope="col" data-c="9">9</th></tr></thead>
+    <tbody><tr><th scope="row">addi x1, x0, 3</th><td data-c="1" class="s0"><span>Lee</span></td><td data-c="2" class="s1"><span>Decodifica</span></td><td data-c="3" class="s2"><span>Ejecuta</span></td><td data-c="4" class="s3"><span>Escribe</span></td><td data-c="5"></td><td data-c="6"></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x2, x0, 3</th><td data-c="1"></td><td data-c="2" class="s0"><span>Lee</span></td><td data-c="3" class="s1"><span>Decodifica</span></td><td data-c="4" class="s2"><span>Ejecuta</span></td><td data-c="5" class="s3"><span>Escribe</span></td><td data-c="6"></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">beq x1, x2, 12</th><td data-c="1"></td><td data-c="2"></td><td data-c="3" class="s0"><span>Lee</span></td><td data-c="4" class="s1"><span>Decodifica</span></td><td data-c="5" class="s2"><span>Ejecuta</span></td><td data-c="6" class="s3"><span>Escribe</span></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x31, x31, 1</th><td data-c="1"></td><td data-c="2"></td><td data-c="3"></td><td data-c="4" class="s0"><span>Lee</span></td><td data-c="5" class="s1"><span>Decodifica</span></td><td data-c="6" class="drop"><span>Descartada</span></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x31, x31, 1</th><td data-c="1"></td><td data-c="2"></td><td data-c="3"></td><td data-c="4"></td><td data-c="5" class="s0"><span>Lee</span></td><td data-c="6" class="drop"><span>Descartada</span></td><td data-c="7"></td><td data-c="8"></td><td data-c="9"></td></tr><tr><th scope="row">addi x3, x0, 4</th><td data-c="1"></td><td data-c="2"></td><td data-c="3"></td><td data-c="4"></td><td data-c="5"></td><td data-c="6" class="s0"><span>Lee</span></td><td data-c="7" class="s1"><span>Decodifica</span></td><td data-c="8" class="s2"><span>Ejecuta</span></td><td data-c="9" class="s3"><span>Escribe</span></td></tr></tbody></table></div>
+  <p class="read" id="cpu-note" role="status">Listo: 4 instrucciones en 9 ciclos. 3 para llenar el pipeline y 2 perdidos por el salto.</p>
+  <p><a href="https://github.com/czuniga28/rv32i-project">Código en GitHub</a></p>
+</div></section>
+
+<section class="viz wrap" aria-labelledby="viz-t">
+  <div class="tiles"><img src="../assets/channel-1.webp" width="480" height="480" loading="lazy" alt="Imagen sintética que maximiza el canal 2044: texturas orgánicas entrelazadas"><img src="../assets/channel-2.webp" width="480" height="480" loading="lazy" alt="Imagen sintética que maximiza el canal 1747: texturas orgánicas entrelazadas"><img src="../assets/channel-3.webp" width="480" height="480" loading="lazy" alt="Imagen sintética que maximiza el canal 1776: texturas orgánicas entrelazadas"><img src="../assets/channel-4.webp" width="480" height="480" loading="lazy" alt="Imagen sintética que maximiza el canal 1728: texturas orgánicas entrelazadas"></div>
+  <div><h2 id="viz-t">Preguntarle a una red neuronal qué busca</h2><p>Estas imágenes se generaron para activar canales individuales en lo profundo de una red que detecta poses. La pregunta era si mostrarían detectores claros de extremidades. Salió una maraña de texturas.</p><p>Después agregué ruido solo al fondo. Eso bastó para causar cerca del 58 % del cambio que produce el ruido en toda la imagen: la red se apoya en la escena además del cuerpo.</p><p><a href="https://github.com/czuniga28/feature-viz-pose-audit">Código en GitHub</a></p></div>
+</section>
+
+<section class="more wrap" aria-labelledby="more-t">
+  <h2 id="more-t">Más proyectos</h2>
+  <details><summary><span class="t">Apps móviles de pedidos</span><span class="k">SMI, 2024 a 2026</span></summary><div class="body"><p>Apps para iOS, Android y web de dos cadenas de restaurantes en Latinoamérica. Trabajé en el checkout, los pagos con tarjeta y 3-D Secure, las entregas con Uber Direct con reembolso automático cuando no se consigue repartidor, y las pantallas de producto.</p><p class="fine">Hecho con Vue 3, Quasar, Capacitor, Pinia.</p></div></details>
+  <details><summary><span class="t">Detección de ataques de red dentro del switch</span><span class="k">Universidad, equipo de dos, 2026</span></summary><div class="body"><p>Un programa en P4 que detecta escaneos de puertos, floods y SYN floods mientras pasan los paquetes, sin consultar a un controlador. Escribí el plano de datos y la red de pruebas. En cuatro escenarios emulados detectó a todos los atacantes y no bloqueó a ningún host legítimo, aunque la latencia subió mucho durante el ataque mixto.</p><p class="fine">Hecho con P4, BMv2, Mininet, Python. <a href="https://github.com/czuniga28/etapa3_proyecto">Ver en GitHub</a></p></div></details>
+  <details><summary><span class="t">Clasificador de técnica de ejercicio</span><span class="k">Universidad, equipo de dos, 2026</span></summary><div class="body"><p>Distingue en video sentadillas, dominadas y pesos muertos correctos e incorrectos. F1 de 0.81 y 74 % de exactitud en un conjunto de prueba pequeño, de 19 videos. Implementé la convolución a mano para entenderla.</p><p class="fine">Hecho con PyTorch, MediaPipe, OpenCV. <a href="https://github.com/czuniga28/proyecto-ia-ejercicios">Ver en GitHub</a></p></div></details>
+  <details><summary><span class="t">Plataforma de planillas</span><span class="k">Universidad, proyecto en equipo, 2025</span></summary><div class="body"><p>Una aplicación web para que las empresas administren empleados, beneficios y planilla. Hice la generación de planillas, el motor de deducciones y los reportes en PDF y Excel, con pruebas unitarias y de interfaz.</p><p class="fine">Hecho con ASP.NET Core, Vue, SQL Server. <a href="https://github.com/ChinoKiller/CI0128-2025-02-ImparablesIII">Ver en GitHub</a></p></div></details>
+  <details><summary><span class="t">Almacén de datos de encuestas</span><span class="k">Universidad, equipo de cuatro, 2026</span></summary><div class="body"><p>Reúne respuestas de encuestas desde CSV, una base relacional y JSON en un modelo estrella para su análisis. Diseñé las dimensiones y los hechos, el extractor de JSON y parte de los tableros.</p><p class="fine">Hecho con Python, PostgreSQL, Metabase, Docker. <a href="https://github.com/czuniga28/CI0141-proyecto2">Ver en GitHub</a></p></div></details>
+</section>
+
+<section class="about wrap" id="about">
+  <h2>Sobre mí</h2>
+  <div class="prose"><p>Me gusta la parte del software donde sistemas que no fueron diseñados para entenderse tienen que ponerse de acuerdo. En el trabajo son plataformas de delivery y cocinas; en la universidad, modelos y datos desordenados.</p><p>Estoy terminando el bachillerato en computación en la Universidad de Costa Rica, previsto para 2027. Vivo en San José y estoy dispuesto a mudarme a Estados Unidos.</p></div>
+  <dl class="skills"><div><dt>Backend</dt><dd>Node.js, Express, PHP, APIs REST, webhooks, RabbitMQ</dd></div><div><dt>IA y ML</dt><dd>PyTorch, scikit-learn, Retell AI, tool calling, MediaPipe</dd></div><div><dt>Datos</dt><dd>MySQL, PostgreSQL, MongoDB, ETL, GeoJSON</dd></div><div><dt>Front end y móvil</dt><dd>Vue 3, Quasar, Capacitor</dd></div><div><dt>Lenguajes</dt><dd>Python, JavaScript, TypeScript, PHP, C, C++, C#, SQL</dd></div></dl>
+</section>
+</main>
+
+<footer class="panel end" id="contact"><div class="wrap">
+  <h2>Hablemos</h2><p>Escríbeme sobre un puesto, un proyecto o cualquier cosa que hayas visto aquí.</p>
+  <p class="acts"><a class="btn" href="mailto:chrisz.28052003@gmail.com">Enviar un correo</a><a href="https://github.com/czuniga28">Perfil de GitHub</a></p>
+</div></footer>
+<script type="application/json" id="data">{"sim":{"title":"Envía un pedido por la integración que construí","from":"App de delivery","what":"Qué llega","cases":{"ok":"Un pedido normal","dup":"El mismo pedido dos veces","forged":"Un pedido falsificado"},"send":"Enviar pedido","sending":"Enviando…","stations":["Recibido","Verificación de firma","Control de duplicados","Productos identificados","En el sistema de la tienda"],"out":{"idle":"Elige qué llega y envíalo.","ok":"El restaurante tiene el pedido de {app}, con cada producto identificado en su propio catálogo.","dup":"La segunda copia se detiene en el control de duplicados. {app} recibe su confirmación y la cocina prepara un solo pedido.","forged":"La firma no coincide, así que se rechaza antes de crear ningún pedido."},"note":"Simulación simplificada con pedidos inventados. Los servicios reales están en producción en SMI."},"knee":{"b":"Una caja fija en la posición promedio alcanza la meta en {n} de 153 resonancias.","m":"El modelo entrenado alcanza la meta en {n} de 153, con una coincidencia media de 0.70."},"notes":{"1":"Se lee la primera instrucción.","2":"Entra la segunda mientras se decodifica la primera.","3":"Se lee el salto.","4":"Las cuatro etapas están ocupadas. El núcleo supone que el salto no se tomará.","5":"El salto se toma, así que se descartarán las dos instrucciones que vienen detrás.","6":"La lectura continúa en el destino del salto.","7":"Se decodifica la instrucción de destino.","8":"Se ejecuta.","9":"Listo: 4 instrucciones en 9 ciclos. 3 para llenar el pipeline y 2 perdidos por el salto."},"iou":[[0.221,0.632],[0.323,0.441],[0.049,0.796],[0.298,0.51],[0.369,0.736],[0,0.841],[0.51,0.755],[0.548,0.59],[0.541,0.712],[0.366,0.72],[0.21,0.762],[0.15,0.639],[0.426,0.604],[0,0.546],[0.291,0.669],[0.265,0.85],[0.554,0.481],[0.34,0.715],[0.461,0.876],[0.539,0.827],[0.326,0.54],[0.571,0.827],[0.315,0.692],[0.617,0.877],[0.213,0.569],[0.296,0.85],[0.393,0.674],[0.351,0.66],[0,0.852],[0.232,0.608],[0.113,0.488],[0.318,0.742],[0.643,0.807],[0.79,0.836],[0.337,0.706],[0,0.471],[0.676,0.452],[0.601,0.656],[0.378,0.594],[0.348,0.757],[0.258,0.417],[0.217,0.345],[0.106,0.315],[0.125,0.595],[0.292,0.72],[0.692,0.674],[0.31,0.64],[0.353,0.541],[0.549,0.669],[0.308,0.598],[0.399,0.713],[0.261,0.868],[0.27,0.645],[0.198,0.752],[0.311,0.697],[0.385,0.625],[0.326,0.855],[0.127,0.72],[0.205,0.82],[0.231,0.848],[0.76,0.742],[0.497,0.465],[0.171,0.739],[0.244,0.718],[0.208,0.747],[0.302,0.792],[0.156,0.676],[0.356,0.665],[0.515,0.848],[0.579,0.681],[0.14,0.519],[0.472,0.849],[0.475,0.757],[0.745,0.815],[0.571,0.759],[0.411,0.737],[0.322,0.891],[0.338,0.745],[0.285,0.67],[0.445,0.778],[0.524,0.665],[0.371,0.791],[0.474,0.744],[0.636,0.886],[0.291,0.637],[0.444,0.892],[0.333,0.747],[0.581,0.599],[0.478,0.588],[0.418,0.612],[0.395,0.563],[0.145,0.775],[0.438,0.716],[0.578,0.74],[0.284,0.751],[0.485,0.726],[0.334,0.799],[0.295,0.878],[0.241,0.677],[0.384,0.461],[0.558,0.665],[0.271,0.681],[0.565,0.799],[0.578,0.784],[0.495,0.676],[0.204,0.655],[0.562,0.684],[0.268,0.608],[0.632,0.797],[0.385,0.815],[0,0.427],[0.591,0.589],[0.529,0.517],[0.468,0.515],[0.229,0.771],[0.648,0.67],[0.494,0.629],[0.445,0.642],[0.271,0.881],[0.739,0.618],[0.749,0.646],[0.484,0.654],[0.532,0.718],[0.284,0.493],[0.217,0.757],[0.419,0.666],[0.717,0.744],[0.711,0.549],[0.337,0.377],[0.429,0.797],[0.434,0.842],[0.178,0.93],[0.418,0.705],[0.416,0.818],[0.339,0.516],[0.106,0.715],[0.243,0.913],[0.489,0.88],[0.506,0.841],[0.597,0.448],[0.377,0.838],[0.38,0.749],[0.419,0.795],[0.486,0.612],[0.224,0.761],[0.336,0.828],[0.241,0.816],[0.731,0.833],[0.442,0.838],[0.649,0.921],[0.55,0.747],[0.313,0.862],[0.705,0.683]]}</script>
+</body>
+</html>
